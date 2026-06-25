@@ -1,4 +1,4 @@
-# Customer Churn Intelligence System
+# Customer Churn Prediction System
 
 ### Predicting Customer Churn and Segmenting Customers using Random Forest & K-Means Clustering
 
