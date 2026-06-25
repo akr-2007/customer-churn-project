@@ -24,7 +24,7 @@ The project uses the Telco Customer Churn dataset to identify customers at risk 
 
 ## Project Workflow
 
-### 1. Data Preprocessing
+### 1. Data Cleaning
 
 * Loaded Telco Customer Churn dataset.
 * Converted Total Charges into numeric format.
