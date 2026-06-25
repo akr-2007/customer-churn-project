@@ -1,17 +1,35 @@
-# Customer Churn Prediction and Customer Segmentation
+# Customer Churn Intelligence System
 
-## Project Overview
+### Predicting Customer Churn and Segmenting Customers using Random Forest & K-Means Clustering
 
-Customer retention is a major challenge for subscription-based businesses. This project focuses on predicting customer churn using supervised machine learning and segmenting customers using unsupervised learning techniques.
+## Overview
 
-The project uses the Telco Customer Churn dataset to identify customers at risk of leaving and groups customers into meaningful segments for targeted retention campaigns.
+Customer retention is a key business challenge in subscription-based industries. This project develops an end-to-end machine learning solution that predicts customer churn and segments customers into meaningful groups to support targeted retention strategies.
 
-## Objectives
+Using the Telco Customer Churn dataset, the project combines supervised and unsupervised machine learning techniques to identify at-risk customers and uncover behavioral patterns within the customer base.
 
-* Predict customer churn with machine learning.
+---
+
+## Problem Statement
+
+Customer churn leads to significant revenue loss for businesses. Identifying customers who are likely to leave and understanding their characteristics can help organizations implement proactive retention strategies.
+
+This project aims to:
+
+* Predict whether a customer is likely to churn.
 * Identify the most influential factors affecting churn.
-* Segment customers based on spending behavior, tenure, and churn probability.
+* Segment customers based on behavioral and financial characteristics.
 * Generate actionable business insights for customer retention.
+
+---
+
+## Dataset
+
+**Dataset:** Telco Customer Churn Dataset
+
+The dataset contains customer demographic information, subscription details, billing information, tenure, service usage, and churn status.
+
+---
 
 ## Technologies Used
 
@@ -22,77 +40,149 @@ The project uses the Telco Customer Churn dataset to identify customers at risk 
 * Seaborn
 * Scikit-Learn
 
+### Machine Learning Algorithms
+
+* Random Forest Classifier
+* K-Means Clustering
+
+---
+
 ## Project Workflow
 
-### 1. Data Cleaning
+### 1. Data Preprocessing
 
-* Loaded Telco Customer Churn dataset.
-* Converted Total Charges into numeric format.
+* Loaded customer churn dataset.
+* Converted Total Charges to numeric format.
 * Handled missing values using median imputation.
+* Removed irrelevant columns.
+* Encoded categorical variables using binary and one-hot encoding.
 
-### 2. Exploratory Data Analysis
+### 2. Exploratory Data Analysis (EDA)
 
-* Analyzed churn distribution.
-* Studied customer demographics and service usage patterns.
-* Visualized relationships between churn and key customer attributes.
+Performed extensive visual analysis to understand churn patterns.
 
-### 3. Feature Engineering
+Key analyses included:
 
-* Binary encoding of Yes/No variables.
-* Gender encoding.
-* One-hot encoding for categorical variables.
+* Overall churn distribution
+* Contract type vs churn
+* Payment method vs churn
+* Internet service usage vs churn
+* Monthly charges distribution
+* Tenure distribution
+* Total charges distribution
 
-### 4. Churn Prediction
+---
 
-* Train-Test Split (80:20).
-* Random Forest Classifier implementation.
-* Hyperparameter tuning using:
+### 3. Churn Prediction Model
 
-  * 300 Trees
-  * Maximum Depth = 10
-  * Balanced Class Weights
+A Random Forest Classifier was trained using:
 
-### 5. Model Evaluation
+* 300 Decision Trees
+* Maximum Depth = 10
+* Balanced Class Weights
 
-* Classification Report
-* ROC-AUC Score
-* 5-Fold Cross Validation
-* Feature Importance Analysis
+Train-Test Split:
 
-### 6. Customer Segmentation
+* Training Data: 80%
+* Testing Data: 20%
 
-* Generated churn probability scores using Random Forest.
-* Standardized numerical features.
+---
+
+## Model Performance
+
+| Metric                  | Score |
+| ----------------------- | ----- |
+| Accuracy                | 78%   |
+| ROC-AUC                 | 0.85  |
+| Precision (Churn Class) | 56%   |
+| Recall (Churn Class)    | 74%   |
+| F1-Score (Churn Class)  | 63%   |
+
+### Interpretation
+
+* The model correctly classifies approximately 78% of customers.
+* ROC-AUC of 0.85 indicates strong discrimination between churners and non-churners.
+* Recall of 74% demonstrates the model's ability to identify most customers at risk of leaving.
+* This makes the model suitable for customer retention initiatives where detecting potential churners is a priority.
+
+---
+
+## Feature Importance Analysis
+
+Random Forest feature importance was used to identify the strongest churn predictors.
+
+Major influencing factors include:
+
+* Contract Type
+* Customer Tenure
+* Monthly Charges
+* Total Charges
+* Service Subscription Patterns
+
+These insights help businesses understand the key drivers behind customer attrition.
+
+---
+
+## Customer Segmentation
+
+To gain deeper customer insights, predicted churn probabilities were combined with customer financial and behavioral attributes.
+
+### Segmentation Features
+
+* Monthly Charges
+* Tenure Months
+* Total Charges
+* Predicted Churn Probability
+
+### Methodology
+
+* Standardized features using StandardScaler.
 * Applied K-Means Clustering.
-* Determined optimal cluster count using the Elbow Method.
-* Created 3 customer segments.
+* Used the Elbow Method to determine the optimal number of clusters.
+* Generated 3 customer segments.
 
-### 7. Visualization
+---
 
-* ROC Curve
-* Feature Importance Chart
-* Elbow Method Graph
-* Cluster Pairplots
-* 3D Customer Segmentation Visualization
+## Business Value
 
-## Business Impact
+This solution can help organizations:
 
-The solution helps businesses:
-
-* Identify customers likely to churn.
+* Identify high-risk customers before they churn.
 * Prioritize retention campaigns.
-* Understand customer behavior patterns.
 * Improve customer lifetime value.
-* Make data-driven marketing decisions.
+* Create targeted marketing strategies.
+* Allocate resources more effectively.
+
+By combining churn prediction and customer segmentation, businesses gain both predictive and behavioral insights into their customer base.
+
+---
+
+## Visualizations
+
+The project includes:
+
+* Churn Distribution Analysis
+* ROC Curve (AUC = 0.85)
+* Feature Importance Plot
+* Elbow Method Plot
+* Customer Segmentation Pairplot
+* 3D Cluster Visualization
+
+---
 
 ## Future Improvements
 
-* Hyperparameter optimization using GridSearchCV.
-* Compare multiple classification algorithms.
-* Deploy as a web application using Streamlit.
-* Build real-time churn prediction pipelines.
-* Add SHAP explainability for model interpretation.
+* Hyperparameter tuning using GridSearchCV.
+* Comparison with XGBoost and LightGBM.
+* Deployment using Streamlit.
+* Real-time churn prediction API.
+* SHAP-based model explainability.
+* Advanced customer profiling dashboards.
+
+---
 
 ## Conclusion
 
-This project demonstrates a complete machine learning pipeline combining predictive analytics and customer segmentation. By integrating churn prediction with clustering techniques, organizations can better understand customer behavior and implement targeted retention strategies.
+This project demonstrates a complete machine learning workflow, from data preprocessing and exploratory analysis to predictive modeling and customer segmentation.
+
+The hybrid approach of combining Random Forest Classification with K-Means Clustering enables both churn prediction and customer intelligence, providing actionable insights that support data-driven business decisions and customer retention strategies.
